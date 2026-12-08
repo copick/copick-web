@@ -4,11 +4,11 @@
  *
  * 1. XY first;
  * 2. then XZ and YZ;
- * 3. then the 3D volume (see useVolumeView).
+ * 3. then the 3D volume (see useVolumeView), unless its rendering is off.
  *
- * Hidden panes get no image layer, so they request no chunks. Contrast comes
- * from the coarsest-level chunk the XY view loads anyway (no extra request,
- * and never a full-resolution chunk). Every chunk request is tied to the scene
+ * Hidden panes get no image layer, so they request no chunks (the transitions
+ * are in idetik/stages.ts). Contrast comes from the coarsest-level chunk the
+ * XY view loads anyway (no extra request, and never a full-resolution chunk). Every chunk request is tied to the scene
  * so leaving a tomogram aborts in-flight and queued loads.
  */
 
@@ -27,6 +27,7 @@ import {
 } from "@idetik/core";
 import { ViewerRuntime } from "@/idetik/ViewerRuntime";
 import { loadedViewports } from "@/idetik/loading";
+import { nextStage } from "@/idetik/stages";
 import {
   PLANES,
   centerIndices,
@@ -64,6 +65,8 @@ interface Options {
   decorRef: MutableRefObject<PaneDecor>;
   zarrUrl: string;
   visible: boolean[];
+  /** The 3D volume rendering is switched on (the volume stage is skipped otherwise). */
+  volume3d: boolean;
   /** Current crosshair indices, read every frame for the crosshair overlay. */
   indicesRef: MutableRefObject<XYZ>;
   /** Bump to rebuild the scene (e.g. after a lost WebGL context). */
@@ -91,6 +94,7 @@ export function useTomogramScene({
   decorRef,
   zarrUrl,
   visible,
+  volume3d,
   indicesRef,
   resetKey,
   onCenter,
@@ -102,6 +106,7 @@ export function useTomogramScene({
   const [contextLost, setContextLost] = useState(false);
   const [autoContrast, setAutoContrast] = useState<Contrast | null>(null);
   const visibleRef = useLatestRef(visible);
+  const volume3dRef = useLatestRef(volume3d);
   const stageRef = useRef<LoadingStage>("xy");
   const volumeRef = useRef<VolumeLayer | null>(null);
   const onCenterRef = useLatestRef(onCenter);
@@ -227,32 +232,18 @@ export function useTomogramScene({
             loadingCheckedAt = now;
             loaded = loadedViewports(rt.idetik.stats.chunks.viewports);
           }
-          const stalled = now - stageStarted > STAGE_TIMEOUT_MS;
-          if (
-            current === "xy" &&
-            (!vis[0] || loaded.has(PLANES[0]) || chunkFailed || stalled)
-          ) {
-            chunkFailed = false;
+          const next = nextStage(current, {
+            visible: vis,
+            volume: volume3dRef.current,
+            volumeAttached: !!volumeRef.current,
+            loaded,
+            failed: chunkFailed,
+            stalled: now - stageStarted > STAGE_TIMEOUT_MS,
+          });
+          if (next !== current) {
+            if (current === "xy") chunkFailed = false;
             stageStarted = performance.now();
-            goTo("slices");
-          } else if (
-            current === "slices" &&
-            (PLANES.slice(1).every(
-              (plane, i) => !vis[i + 1] || loaded.has(plane),
-            ) ||
-              chunkFailed ||
-              stalled)
-          ) {
-            stageStarted = performance.now();
-            goTo(vis[3] ? "volume" : "ready");
-          } else if (current === "ready" && vis[3] && !volumeRef.current) {
-            stageStarted = performance.now();
-            goTo("volume");
-          } else if (
-            current === "volume" &&
-            (!vis[3] || (!!volumeRef.current && loaded.has("3D")) || stalled)
-          ) {
-            goTo("ready");
+            goTo(next);
           }
 
           // Per-pane loading tags (slow stages move on without waiting for them).
