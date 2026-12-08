@@ -1,7 +1,12 @@
-/** Controls of the 3D view: volume threshold, opacity and detail level, and how segmentations are drawn. */
+/**
+ * Controls of the 3D view: whether it draws the volume rendering and the crosshair's slices, the volume's
+ * threshold, opacity and detail level, and how segmentations are drawn.
+ */
 
 import {
   Box,
+  Checkbox,
+  FormControlLabel,
   MenuItem,
   Paper,
   Select,
@@ -10,6 +15,42 @@ import {
 } from "@mui/material";
 import type { VolumeSettings } from "./useVolumeView";
 import { useLayout, type SurfaceStyle } from "@/contexts/LayoutContext";
+
+function Toggle({
+  label,
+  ariaLabel,
+  checked,
+  onChange,
+}: {
+  label: string;
+  ariaLabel: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <FormControlLabel
+      sx={{ mr: 0, ml: -0.5 }}
+      control={
+        <Checkbox
+          size="small"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+          sx={{
+            p: 0.25,
+            color: "grey.500",
+            "&.Mui-checked": { color: "white" },
+          }}
+          slotProps={{ input: { "aria-label": ariaLabel } }}
+        />
+      }
+      label={
+        <Typography variant="caption" sx={{ color: "common.white" }}>
+          {label}
+        </Typography>
+      }
+    />
+  );
+}
 
 interface VolumeControlsProps {
   settings: VolumeSettings;
@@ -23,7 +64,14 @@ export function VolumeControls({
   onChange,
 }: VolumeControlsProps) {
   const lod = settings.lod ?? maxLod;
-  const { surfaceStyle, setSurfaceStyle } = useLayout();
+  const {
+    surfaceStyle,
+    setSurfaceStyle,
+    volume3d,
+    setVolume3d,
+    planes3d,
+    setPlanes3d,
+  } = useLayout();
   return (
     <Paper
       elevation={3}
@@ -41,6 +89,18 @@ export function VolumeControls({
       <Typography variant="caption" sx={{ color: "common.white" }}>
         3D
       </Typography>
+      <Toggle
+        label="Volume"
+        ariaLabel="Show the volume rendering in 3D"
+        checked={volume3d}
+        onChange={setVolume3d}
+      />
+      <Toggle
+        label="Slices"
+        ariaLabel="Show the crosshair's slices in 3D"
+        checked={planes3d}
+        onChange={setPlanes3d}
+      />
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
         <Typography
           variant="caption"
@@ -57,6 +117,7 @@ export function VolumeControls({
           max={0.99}
           step={0.01}
           value={settings.threshold}
+          disabled={!volume3d}
           onChange={(_, v) => onChange({ ...settings, threshold: v as number })}
           aria-label="3D density threshold"
         />
@@ -77,6 +138,7 @@ export function VolumeControls({
           max={0.3}
           step={0.001}
           value={settings.opacity}
+          disabled={!volume3d}
           onChange={(_, v) => onChange({ ...settings, opacity: v as number })}
           aria-label="3D opacity"
         />
@@ -85,6 +147,7 @@ export function VolumeControls({
         size="small"
         variant="standard"
         value={lod}
+        disabled={!volume3d}
         onChange={(e) => onChange({ ...settings, lod: Number(e.target.value) })}
         sx={{ color: "common.white", fontSize: 12 }}
         aria-label="3D detail"

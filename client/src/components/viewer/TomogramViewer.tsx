@@ -1,9 +1,11 @@
 /**
  * The tomogram viewer: linked XY / XZ / YZ orthoslices with crosshairs and a
- * 3D volume view on one idetik runtime. "Single" layout shows one ortho pane
- * (the former single-plane viewer); "Multi" shows the panes chosen under
- * "Show". Overlays (segmentations, picks, filaments, meshes) add one layer per
- * visible view and read the shared crosshair.
+ * 3D view on one idetik runtime. The 3D view draws the volume rendering and/or
+ * the crosshair's three slices, each switched on or off in its controls.
+ * "Single" layout shows one ortho pane (the former single-plane viewer);
+ * "Multi" shows the panes chosen under "Show". Overlays (segmentations, picks,
+ * filaments, meshes) add one layer per visible view and read the shared
+ * crosshair.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -43,6 +45,7 @@ import {
   useVolumeView,
   type VolumeSettings,
 } from "./useVolumeView";
+import { useSlicePlanes3d } from "./useSlicePlanes3d";
 import { usePaneInteractions } from "./usePaneInteractions";
 import { SegmentationOverlay } from "@/components/overlays/SegmentationOverlay";
 import { InteractivePicksOverlay } from "@/components/overlays/InteractivePicksOverlay";
@@ -78,7 +81,7 @@ export function TomogramViewer({ zarrUrl }: { zarrUrl: string }) {
 }
 
 function TomogramViewerContent({ zarrUrl }: { zarrUrl: string }) {
-  const { visible } = useLayout();
+  const { visible, volume3d, planes3d } = useLayout();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const paneRefs = useRef<(HTMLDivElement | null)[]>([null, null, null, null]);
   const decorRef = useRef<PaneDecor>({
@@ -107,6 +110,7 @@ function TomogramViewerContent({ zarrUrl }: { zarrUrl: string }) {
     decorRef,
     zarrUrl: sourceUrl,
     visible,
+    volume3d,
     indicesRef,
     resetKey,
     onCenter: setIndices,
@@ -220,9 +224,18 @@ function TomogramViewerContent({ zarrUrl }: { zarrUrl: string }) {
     scene,
     stage,
     visible3d: visible[3],
+    enabled: volume3d,
     contrast: contrastLimits,
     settings: volumeSettings,
     volumeRef,
+  });
+  useSlicePlanes3d({
+    scene,
+    stage,
+    visible3d: visible[3],
+    enabled: planes3d,
+    color,
+    contrast: contrastLimits,
   });
 
   const resetViews = useCallback(() => {
