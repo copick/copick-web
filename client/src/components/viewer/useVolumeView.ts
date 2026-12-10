@@ -1,7 +1,8 @@
 /**
  * The 3D volume view: a VolumeLayer on the 3D viewport, created once the
- * slices have loaded (stage "volume") and only while the 3D pane is shown.
- * Defaults to the coarsest level.
+ * slices have loaded (stage "volume") and only while the 3D pane is shown and
+ * the volume rendering is switched on. Switching it off removes the layer,
+ * which stops its chunk requests. Defaults to the coarsest level.
  *
  * The layer is recreated when the level changes: idetik's VolumeLayer (0.35, still in 0.52) caches its drawn
  * chunks by chunk index without the level, and sets a chunk's size and position only when it first draws it, so
@@ -33,6 +34,8 @@ interface Options {
   scene: Scene | null;
   stage: LoadingStage;
   visible3d: boolean;
+  /** The volume rendering is switched on. */
+  enabled: boolean;
   contrast: [number, number];
   settings: VolumeSettings;
   volumeRef: MutableRefObject<VolumeLayer | null>;
@@ -42,13 +45,17 @@ export function useVolumeView({
   scene,
   stage,
   visible3d,
+  enabled,
   contrast,
   settings,
   volumeRef,
 }: Options) {
   const layerRef = useRef<VolumeLayer | null>(null);
   const active =
-    !!scene && visible3d && (stage === "volume" || stage === "ready");
+    !!scene &&
+    visible3d &&
+    enabled &&
+    (stage === "volume" || stage === "ready");
   const lod = settings.lod ?? scene?.maxLod ?? 0;
 
   useEffect(() => {

@@ -23,6 +23,12 @@ import {
   type SurfacePoints,
 } from "@/utils/surfacePoints";
 import { PointsLayer, type PointProps } from "./PointsLayer";
+import {
+  pointUnderPointer,
+  type RayHit,
+  type RayQuery,
+  type Raycastable,
+} from "./raycast";
 
 /** Point diameter, in voxels of the points' level. */
 const VOXEL_DIAMETER = 1.6;
@@ -37,7 +43,7 @@ export interface SurfacePointsLayerOptions {
   minPixels: number;
 }
 
-export class SurfacePointsLayer extends PointsLayer {
+export class SurfacePointsLayer extends PointsLayer implements Raycastable {
   public readonly type = "SurfacePointsLayer";
 
   private readonly options_: SurfacePointsLayerOptions;
@@ -105,6 +111,26 @@ export class SurfacePointsLayer extends PointsLayer {
     this.zoom_.commit(scale);
     this.rebuild();
     return true;
+  }
+
+  /** The front boundary voxel under the pointer. */
+  raycast(query: RayQuery): RayHit | null {
+    const { points, angstromPerUnit, minPixels } = this.options_;
+    const diameter = (VOXEL_DIAMETER * points.voxelSize) / angstromPerUnit;
+    const reach = Math.max(
+      3,
+      markerPixels(minPixels, diameter, this.zoom_.scale) / 2 + 1,
+    );
+    return pointUnderPointer(
+      query,
+      this.drawn_.length,
+      (i) => {
+        const p = this.drawn_[i].position;
+        return [p[0], p[1], p[2]];
+      },
+      () => reach,
+      "depth",
+    );
   }
 
   private rebuild(): void {

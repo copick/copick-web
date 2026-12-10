@@ -27,6 +27,13 @@ import {
   type Viewport,
 } from "./zoom";
 import { PointsLayer, type PointProps } from "./PointsLayer";
+import {
+  MIN_HIT_PIXELS,
+  pointUnderPointer,
+  type RayHit,
+  type RayQuery,
+  type Raycastable,
+} from "./raycast";
 
 type Rgba255 = [number, number, number, number];
 
@@ -51,7 +58,7 @@ export interface FilamentsLayerOptions {
   pointSizePixels: number;
 }
 
-export class FilamentsLayer extends PointsLayer {
+export class FilamentsLayer extends PointsLayer implements Raycastable {
   public readonly type = "FilamentsLayer";
 
   private readonly options_: FilamentsLayerOptions;
@@ -85,6 +92,29 @@ export class FilamentsLayer extends PointsLayer {
     if (this.built_ && !zoomed && slice === this.lastSlice_) return false;
     this.rebuild(slice);
     return true;
+  }
+
+  /** In the 3D view: the centreline point under the pointer. */
+  raycast(query: RayQuery): RayHit | null {
+    const { filaments, view, pointSizePixels } = this.options_;
+    if (view !== "3D") return null;
+    const scale = this.zoom_.scale;
+    let best: RayHit | null = null;
+    for (const filament of filaments) {
+      const base = markerPixels(pointSizePixels, filament.radius, scale);
+      const size = filament.selected ? base * 1.8 : base;
+      const reach = Math.max(MIN_HIT_PIXELS, size / 2 + 2);
+      const hit = pointUnderPointer(
+        query,
+        filament.dense.length,
+        (i) => filament.dense[i],
+        () => reach,
+        "screen",
+      );
+      if (hit && (!best || hit.screenDistance! < best.screenDistance!))
+        best = hit;
+    }
+    return best && { ...best, onTop: true };
   }
 
   private rebuild(slice: number): void {

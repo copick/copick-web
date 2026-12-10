@@ -16,6 +16,7 @@ copick-web consists of two components:
 - Browse copick runs, voxel spacings, and tomograms
 - View tomogram slices with channel controls and scale bar
 - Linked XY / XZ / YZ orthoslices with crosshairs and a 3D volume view (or a single plane), panes toggleable
+- In the 3D view, the volume rendering and the crosshair's slices (those of the XY / XZ / YZ panes shown) can each be switched on or off (remembered per browser); double-clicking a slice or an annotation there moves the slices to that spot; with only the 3D pane open and the volume off, no tomogram data is loaded
 - Display particle picks as point overlays (dots or physical radius shells), coloured per instance ID for filament objects
 - Filaments (ordered centrelines) drawn as dense points, coloured per filament ID
 - Meshes (copick's GLB triangle meshes) drawn in the 3D view in their object's colour
