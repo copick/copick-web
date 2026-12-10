@@ -143,9 +143,11 @@ export function ViewerPane({
             fontSize: 10,
             color: "#aebad0",
             pointerEvents: "none",
+            userSelect: "none",
           }}
         >
-          Drag to rotate · Shift-drag or middle-drag to move · scroll to zoom
+          Drag to rotate · Shift-drag or middle-drag to move · scroll to zoom ·
+          double-click to move the slices there
         </Box>
       )}
     </Box>

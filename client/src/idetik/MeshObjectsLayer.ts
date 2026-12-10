@@ -10,6 +10,18 @@
 
 import { Color, Layer, MeshRenderable } from "@idetik/core";
 import { bakeLighting } from "@/utils/lighting";
+import type { XYZ } from "./coordinates";
+import {
+  rayHitsBox,
+  rayTriangles,
+  vertexBounds,
+  type RayHit,
+  type RayQuery,
+  type Raycastable,
+} from "./raycast";
+
+/** Floats per vertex: position, normal. */
+const STRIDE = 6;
 
 /** idetik's runtime context (not exported by the package). */
 type Context = Parameters<Layer["onAttached"]>[0];
@@ -45,8 +57,12 @@ export interface MeshPart {
   color: [number, number, number];
 }
 
-export class MeshObjectsLayer extends Layer {
+export class MeshObjectsLayer extends Layer implements Raycastable {
   public readonly type = "MeshObjectsLayer";
+
+  private readonly parts_: MeshPart[];
+  private readonly scale_: number;
+  private bounds_: [XYZ, XYZ][] | null = null;
 
   /**
    * @param parts - The meshes, with vertices in Å.
@@ -55,6 +71,8 @@ export class MeshObjectsLayer extends Layer {
   constructor(parts: MeshPart[], angstromPerUnit: number) {
     super({ blendMode: "none", occludes: true });
     const scale = 1 / angstromPerUnit;
+    this.parts_ = parts;
+    this.scale_ = scale;
     for (const { geometry, color } of parts) {
       // Lit by `lighting.ts` (a key and a fill light), folded into the normals: idetik's one light leaves the far
       // side of a surface dark.
@@ -83,5 +101,30 @@ export class MeshObjectsLayer extends Layer {
 
   public update(): boolean {
     return false;
+  }
+
+  /** The nearest triangle under the pointer; tested in Å, the meshes' own units. */
+  raycast({ ray }: RayQuery): RayHit | null {
+    const s = this.scale_;
+    const local = {
+      origin: ray.origin.map((v) => v / s) as XYZ,
+      direction: ray.direction,
+    };
+    this.bounds_ ??= this.parts_.map((p) =>
+      vertexBounds(p.geometry.vertexData, STRIDE),
+    );
+    let best: RayHit | null = null;
+    for (let i = 0; i < this.parts_.length; i++) {
+      const [lo, hi] = this.bounds_[i];
+      if (!rayHitsBox(local, lo, hi)) continue;
+      const { vertexData, indexData } = this.parts_[i].geometry;
+      const hit = rayTriangles(local, vertexData, STRIDE, indexData);
+      if (hit && (!best || hit.distance < best.distance)) best = hit;
+    }
+    if (!best) return null;
+    return {
+      point: best.point.map((v) => v * s) as XYZ,
+      distance: best.distance * s,
+    };
   }
 }

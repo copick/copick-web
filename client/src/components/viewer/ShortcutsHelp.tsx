@@ -44,6 +44,7 @@ export const SHORTCUT_GROUPS: Group[] = [
       [["Shift", "Drag"], "Move"],
       [["Middle-drag"], "Move"],
       [["Scroll"], "Zoom"],
+      [["Double-click"], "Move the slices to the pick, surface or slice there"],
     ],
   },
   {
