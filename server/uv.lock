@@ -691,7 +691,7 @@ wheels = [
 
 [[package]]
 name = "copick-web"
-version = "1.0.0a6"
+version = "1.0.0-alpha.7"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
