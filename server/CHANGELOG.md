@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-alpha.7](https://github.com/copick/copick-web/compare/server-v1.0.0-alpha.6...server-v1.0.0-alpha.7) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** consolidate Dependabot updates and security alerts; vtk.js 38.2 (Zarr v3) ([#187](https://github.com/copick/copick-web/issues/187)) ([cef85f2](https://github.com/copick/copick-web/commit/cef85f27c810c762f1abeeee244e36f81e919cbe))
+
 ## [1.0.0-alpha.6](https://github.com/copick/copick-web/compare/server-v1.0.0-alpha.5...server-v1.0.0-alpha.6) (2026-11-13)
 
 

@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.0-alpha.7](https://github.com/copick/copick-web/compare/client-v1.0.0-alpha.6...client-v1.0.0-alpha.7) (2026-12-10)
+
+
+### Features
+
+* slice planes, a volume switch and double-click focus in the 3D view (Zarr v3) ([#185](https://github.com/copick/copick-web/issues/185)) ([9a5e19e](https://github.com/copick/copick-web/commit/9a5e19ee0234f3db9556d7a0a3ad7f962384a76e))
+
+
+### Bug Fixes
+
+* **deps:** consolidate Dependabot updates and security alerts; vtk.js 38.2 (Zarr v3) ([#187](https://github.com/copick/copick-web/issues/187)) ([cef85f2](https://github.com/copick/copick-web/commit/cef85f27c810c762f1abeeee244e36f81e919cbe))
+* **deps:** override glob to 14.0.9 under vtk.js's shelljs (GHSA-c6wh-w8c3-cv3g) ([#196](https://github.com/copick/copick-web/issues/196)) ([49e4453](https://github.com/copick/copick-web/commit/49e44533ff222b9508a635dbe336182205bcbd0d))
+
 ## [1.0.0-alpha.6](https://github.com/copick/copick-web/compare/client-v1.0.0-alpha.5...client-v1.0.0-alpha.6) (2026-11-13)
 
 
