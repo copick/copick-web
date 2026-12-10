@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.10](https://github.com/copick/copick-web/compare/client-v0.1.9...client-v0.1.10) (2026-12-10)
+
+
+### Features
+
+* slice planes, a volume switch and double-click focus in the 3D view ([#184](https://github.com/copick/copick-web/issues/184)) ([8b7fc3d](https://github.com/copick/copick-web/commit/8b7fc3dcdf241641e071c21298560d0d43158fdf))
+
+
+### Bug Fixes
+
+* **deps:** consolidate Dependabot updates and security alerts; vtk.js 38.2 ([#186](https://github.com/copick/copick-web/issues/186)) ([f9b5cac](https://github.com/copick/copick-web/commit/f9b5cac2c875b12b46b278f1a93ceb85835f5d31))
+* **deps:** override glob to 14.0.9 under vtk.js's shelljs (GHSA-c6wh-w8c3-cv3g) ([#195](https://github.com/copick/copick-web/issues/195)) ([b0bf8a7](https://github.com/copick/copick-web/commit/b0bf8a791800d60f6072744e4a15109b95d29477))
+
 ## [0.1.9](https://github.com/copick/copick-web/compare/client-v0.1.8...client-v0.1.9) (2026-11-13)
 
 
