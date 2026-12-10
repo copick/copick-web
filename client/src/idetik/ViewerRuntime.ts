@@ -30,6 +30,7 @@ import {
   type VolumeGeometry,
   type XYZ,
 } from "./coordinates";
+import type { Projected, RayQuery } from "./raycast";
 
 const MEMORY_LIMIT_MB = 2048;
 
@@ -207,6 +208,50 @@ export class ViewerRuntime {
       camera.getViewProjection(),
     );
     return [(clip[0] + 1) * 50, (1 + clip[1]) * 50];
+  }
+
+  /**
+   * The view ray through a client position in the 3D view, with the projection hit tests need (see raycast.ts).
+   * The ray starts on the near plane and runs to the far one, as idetik's own pointer rays do.
+   */
+  rayQuery3d(clientX: number, clientY: number): RayQuery {
+    const viewport = this.viewport("3D");
+    const near = viewport.clientToWorld([clientX, clientY], -1);
+    const far = viewport.clientToWorld([clientX, clientY], 1);
+    const direction = vec3.normalize(
+      vec3.create(),
+      vec3.subtract(vec3.create(), far, near),
+    );
+    const origin: XYZ = [near[0], near[1], near[2]];
+    const dir: XYZ = [direction[0], direction[1], direction[2]];
+    const rect = viewport.domElement.getBoundingClientRect();
+    const m = viewport.camera.getViewProjection();
+    const project = (p: XYZ): Projected | null => {
+      const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
+      if (!(w > 0)) return null;
+      const x = (m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w;
+      const y = (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w;
+      const depth =
+        (p[0] - origin[0]) * dir[0] +
+        (p[1] - origin[1]) * dir[1] +
+        (p[2] - origin[2]) * dir[2];
+      return [((x + 1) / 2) * rect.width, ((y + 1) / 2) * rect.height, depth];
+    };
+    // A unit step across the ray, to measure pixels per world unit at a depth.
+    const across = vec3.cross(vec3.create(), direction, [0, 0, 1]);
+    if (vec3.length(across) < 1e-6) vec3.set(across, 1, 0, 0);
+    vec3.normalize(across, across);
+    const pixelsPerUnitAt = (p: XYZ): number => {
+      const a = project(p);
+      const b = project([p[0] + across[0], p[1] + across[1], p[2] + across[2]]);
+      return a && b ? Math.hypot(b[0] - a[0], b[1] - a[1]) : 0;
+    };
+    return {
+      ray: { origin, direction: dir },
+      pointer: [clientX - rect.left, clientY - rect.top],
+      project,
+      pixelsPerUnitAt,
+    };
   }
 
   /** Reframe one ortho view on the whole volume. */

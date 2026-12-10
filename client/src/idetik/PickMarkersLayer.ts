@@ -31,6 +31,13 @@ import {
   type Viewport,
 } from "./zoom";
 import { PointsLayer, type PointProps } from "./PointsLayer";
+import {
+  MIN_HIT_PIXELS,
+  pointUnderPointer,
+  type RayHit,
+  type RayQuery,
+  type Raycastable,
+} from "./raycast";
 
 export type Rgba255 = [number, number, number, number];
 export type MarkerStyle = "dots" | "shells";
@@ -57,7 +64,7 @@ export interface PickMarkersOptions {
   fadeRadius: number;
 }
 
-export class PickMarkersLayer extends PointsLayer {
+export class PickMarkersLayer extends PointsLayer implements Raycastable {
   public readonly type = "PickMarkersLayer";
 
   private readonly options_: PickMarkersOptions;
@@ -92,6 +99,32 @@ export class PickMarkersLayer extends PointsLayer {
     if (this.built_ && !zoomed && slice === this.lastSlice_) return false;
     this.rebuild(slice);
     return true;
+  }
+
+  /** In the 3D view: the marker under the pointer (its dot, or its shell), focused on the particle's centre. */
+  raycast(query: RayQuery): RayHit | null {
+    const { points, view, style, radius, dotDiameter } = this.options_;
+    if (view !== "3D") return null;
+    const scale = this.zoom_.scale;
+    const hit = pointUnderPointer(
+      query,
+      points.length,
+      (i) => points[i].position,
+      (i, world) => {
+        const dot = markerPixels(
+          points[i].selected ? 7 : 3,
+          dotDiameter,
+          scale,
+        );
+        const shell =
+          style === "shells" && radius
+            ? radius * query.pixelsPerUnitAt(world)
+            : 0;
+        return Math.max(MIN_HIT_PIXELS, dot / 2 + 2, shell);
+      },
+      "screen",
+    );
+    return hit && { ...hit, onTop: true };
   }
 
   private rebuild(slice: number): void {
