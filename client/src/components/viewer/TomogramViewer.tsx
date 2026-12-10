@@ -232,7 +232,7 @@ function TomogramViewerContent({ zarrUrl }: { zarrUrl: string }) {
   useSlicePlanes3d({
     scene,
     stage,
-    visible3d: visible[3],
+    visible,
     enabled: planes3d,
     color,
     contrast: contrastLimits,
