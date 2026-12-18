@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-alpha.9](https://github.com/copick/copick-web/compare/client-v1.0.0-alpha.8...client-v1.0.0-alpha.9) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **client:** Synchronize copick-web versions
+
 ## [1.0.0-alpha.8](https://github.com/copick/copick-web/compare/client-v1.0.0-alpha.7...client-v1.0.0-alpha.8) (2026-12-18)
 
 
