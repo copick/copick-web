@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "copick-web"
-version = "1.0.0-alpha.8"
+version = "1.0.0-alpha.9"
 description = "Web visualization for copick datasets"
 # The long description (the PyPI page) is the repository README; see hatch_build.py.
 dynamic = ["readme"]

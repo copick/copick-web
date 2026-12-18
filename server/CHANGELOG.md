@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-alpha.9](https://github.com/copick/copick-web/compare/server-v1.0.0-alpha.8...server-v1.0.0-alpha.9) (2026-12-18)
+
+
+### Build System
+
+* use the README as the PyPI description (Zarr v3) ([#220](https://github.com/copick/copick-web/issues/220)) ([b41f0cd](https://github.com/copick/copick-web/commit/b41f0cd912e1330e0de7b3134432703cff008948))
+
 ## [1.0.0-alpha.8](https://github.com/copick/copick-web/compare/server-v1.0.0-alpha.7...server-v1.0.0-alpha.8) (2026-12-18)
 
 
