@@ -7,7 +7,7 @@
  */
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { MeshSource } from "@idetik/core";
+import { MeshSource } from "idetik";
 import type { ChunkLoaderLike } from "@/idetik/ChannelViewSource";
 import { segmentationMeshes } from "@/isosurface/computeMeshes";
 import { api } from "./client";

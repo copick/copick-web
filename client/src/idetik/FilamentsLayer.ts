@@ -10,7 +10,7 @@
  * are drawn at the filament's radius, so the centreline reads as a tube.
  */
 
-import type { SliceCoordinates } from "@idetik/core";
+import type { SliceCoordinates } from "idetik";
 import { vec3 } from "gl-matrix";
 import { AXES, planeAxes, type ViewId, type XYZ } from "./coordinates";
 import {
