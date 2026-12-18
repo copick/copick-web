@@ -84,7 +84,7 @@ function useMarkers(
     | undefined,
   color: Rgba255 | undefined,
   byInstance: boolean,
-  selectedIds?: Set<string>,
+  selectedIds?: ReadonlySet<string>,
 ): MarkerPoint[] {
   const { scene } = useScene();
   const perUnit = scene?.geometry.angstromPerUnit ?? 1;
@@ -139,7 +139,7 @@ function EditablePicks({
   object,
 }: {
   points: PickingPoint[];
-  selectedIds: Set<string>;
+  selectedIds: ReadonlySet<string>;
   color: Rgba255;
   byInstance: boolean;
   object: PickableObjectResponse | undefined;

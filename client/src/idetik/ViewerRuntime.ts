@@ -211,6 +211,23 @@ export class ViewerRuntime {
   }
 
   /**
+   * Where world points are drawn in the 3D view: CSS pixels from the pane's top-left corner (as pointer positions
+   * are measured), or null behind the camera. For the camera as it is now.
+   */
+  projector3d(): (world: XYZ) => [number, number] | null {
+    const viewport = this.viewport("3D");
+    const rect = viewport.domElement.getBoundingClientRect();
+    const m = viewport.camera.getViewProjection();
+    return (p) => {
+      const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
+      if (!(w > 0)) return null;
+      const x = (m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w;
+      const y = (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w;
+      return [((x + 1) / 2) * rect.width, ((y + 1) / 2) * rect.height];
+    };
+  }
+
+  /**
    * The view ray through a client position in the 3D view, with the projection hit tests need (see raycast.ts).
    * The ray starts on the near plane and runs to the far one, as idetik's own pointer rays do.
    */
@@ -225,17 +242,15 @@ export class ViewerRuntime {
     const origin: XYZ = [near[0], near[1], near[2]];
     const dir: XYZ = [direction[0], direction[1], direction[2]];
     const rect = viewport.domElement.getBoundingClientRect();
-    const m = viewport.camera.getViewProjection();
+    const toPane = this.projector3d();
     const project = (p: XYZ): Projected | null => {
-      const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
-      if (!(w > 0)) return null;
-      const x = (m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w;
-      const y = (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w;
+      const xy = toPane(p);
+      if (!xy) return null;
       const depth =
         (p[0] - origin[0]) * dir[0] +
         (p[1] - origin[1]) * dir[1] +
         (p[2] - origin[2]) * dir[2];
-      return [((x + 1) / 2) * rect.width, ((y + 1) / 2) * rect.height, depth];
+      return [xy[0], xy[1], depth];
     };
     // A unit step across the ray, to measure pixels per world unit at a depth.
     const across = vec3.cross(vec3.create(), direction, [0, 0, 1]);

@@ -6,6 +6,7 @@
 import { useEffect, useMemo } from "react";
 import { VIEW_IDS } from "@/idetik/coordinates";
 import {
+  FADE_RADIUS_ANGSTROM,
   PickMarkersLayer,
   type MarkerPoint,
   type MarkerStyle,
@@ -13,8 +14,6 @@ import {
 import { useScene } from "@/contexts/SceneContext";
 import { usePerViewportLayers } from "@/components/viewer/usePerViewportLayers";
 
-/** Distance over which dots shrink to half size, in Å (as before the multi-view port). */
-const FADE_RADIUS_ANGSTROM = 64;
 /** Dot diameter (voxels) when zoomed in, for objects without a radius. */
 const DEFAULT_DOT_VOXELS = 4;
 
