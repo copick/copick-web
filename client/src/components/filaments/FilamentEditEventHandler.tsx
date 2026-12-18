@@ -15,6 +15,7 @@ import { useEffect, type MutableRefObject } from "react";
 import { useFilamentEditing } from "@/contexts/FilamentEditingContext";
 import { useScene } from "@/contexts/SceneContext";
 import { useLatestRef } from "@/utils/useLatestRef";
+import { isTyping } from "@/utils/isTyping";
 import {
   AXES,
   PLANES,
@@ -175,13 +176,7 @@ export function FilamentEditEventHandler({ paneRefs }: Props) {
   useEffect(() => {
     if (!isEditing) return;
     const key = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.isContentEditable ||
-          ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-      )
-        return;
+      if (isTyping(event.target)) return;
       const mod = event.metaKey || event.ctrlKey;
       if (!mod) return;
       const k = event.key.toLowerCase();

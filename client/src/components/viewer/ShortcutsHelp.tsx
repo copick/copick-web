@@ -9,6 +9,7 @@ import { Box, IconButton, Popover, Tooltip, Typography } from "@mui/material";
 import { KeyboardOutlined } from "@mui/icons-material";
 import { useCanEdit } from "@/api/hooks";
 import { withoutEditing } from "@/utils/readOnly";
+import { isTyping } from "@/utils/isTyping";
 
 type Binding = [keys: string[], action: string];
 
@@ -23,6 +24,7 @@ const IS_MAC =
   typeof navigator !== "undefined" &&
   /Mac|iPhone|iPad/.test(navigator.platform);
 const MOD = IS_MAC ? "⌘" : "Ctrl";
+const ALT = IS_MAC ? "⌥" : "Alt";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const SHORTCUT_GROUPS: Group[] = [
@@ -51,10 +53,19 @@ export const SHORTCUT_GROUPS: Group[] = [
     title: "Editing picks",
     editing: true,
     bindings: [
-      [["Click"], "Add a point (Add tool)"],
+      [["Click"], "Add a point (Add tool, slice views)"],
       [["Click"], "Select a point (Select tool)"],
-      [["Shift", "Click"], "Add to the selection (Select tool)"],
+      [["Shift", "Click"], "Add it to / remove it from the selection"],
+      [["Drag"], "Select the points in a box (Select tool)"],
+      [["Shift", "Drag"], "Add the points in a box to the selection"],
+      [[ALT, "Drag"], "Pan / rotate (Select tool)"],
+      IS_MAC
+        ? [["⌫"], "Delete the selected points"]
+        : [["Delete"], "Delete the selected points (or Backspace)"],
+      [["Esc"], "Clear the selection"],
       [["Click"], "Delete a point (Delete tool)"],
+      [[MOD, "Z"], "Undo"],
+      [IS_MAC ? ["Shift", "⌘", "Z"] : ["Ctrl", "Y"], "Redo"],
     ],
   },
   {
@@ -97,15 +108,6 @@ function Key({ children }: { children: string }) {
     >
       {children}
     </Box>
-  );
-}
-
-function isTyping(target: EventTarget | null): boolean {
-  const el = target as HTMLElement | null;
-  return (
-    !!el &&
-    (el.isContentEditable ||
-      ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName))
   );
 }
 

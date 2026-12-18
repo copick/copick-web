@@ -15,6 +15,10 @@
  */
 
 import type { FilamentResponse, FilamentWrite } from "@/api/types";
+import type {
+  History as GenericHistory,
+  HistoryStep as GenericHistoryStep,
+} from "@/utils/history";
 import {
   controlPointsFromPolyline,
   editableCurve,
@@ -63,9 +67,6 @@ export interface Handles {
   kind: string;
   canAddRemove: boolean;
 }
-
-/** Undo steps kept. */
-export const MAX_HISTORY = 200;
 
 const handleCache = new WeakMap<EditFilament, Handles>();
 
@@ -373,53 +374,6 @@ export function toSaveRequest(state: EditState): FilamentWrite[] {
 
 // --- Undo history ----------------------------------------------------------------------------------------------
 
-export interface HistoryStep {
-  label: string;
-  state: EditState;
-}
-
-export interface History {
-  state: EditState;
-  undo: HistoryStep[];
-  redo: HistoryStep[];
-}
-
-export function historyOf(state: EditState): History {
-  return { state, undo: [], redo: [] };
-}
-
-/** Record `next` as one undo step (nothing if unchanged). */
-export function record(
-  history: History,
-  label: string,
-  next: EditState,
-): History {
-  if (next === history.state) return history;
-  return {
-    state: next,
-    undo: [...history.undo, { label, state: history.state }].slice(
-      -MAX_HISTORY,
-    ),
-    redo: [],
-  };
-}
-
-export function undo(history: History): History {
-  const step = history.undo[history.undo.length - 1];
-  if (!step) return history;
-  return {
-    state: step.state,
-    undo: history.undo.slice(0, -1),
-    redo: [...history.redo, { label: step.label, state: history.state }],
-  };
-}
-
-export function redo(history: History): History {
-  const step = history.redo[history.redo.length - 1];
-  if (!step) return history;
-  return {
-    state: step.state,
-    undo: [...history.undo, { label: step.label, state: history.state }],
-    redo: history.redo.slice(0, -1),
-  };
-}
+export type HistoryStep = GenericHistoryStep<EditState>;
+export type History = GenericHistory<EditState>;
+export { historyOf, record, redo, undo } from "@/utils/history";

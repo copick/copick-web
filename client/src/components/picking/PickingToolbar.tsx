@@ -1,5 +1,6 @@
 /**
- * Toolbar for selecting picking tools and displaying current edit state.
+ * Toolbar of the picks editor: tools (view / add / select / delete), the
+ * active filament ID, undo / redo, the selection and saving.
  */
 
 import {
@@ -8,6 +9,7 @@ import {
   ToggleButton,
   Button,
   Chip,
+  IconButton,
   TextField,
   Tooltip,
 } from "@mui/material";
@@ -17,20 +19,29 @@ import HighlightAltIcon from "@mui/icons-material/HighlightAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
 import SaveIcon from "@mui/icons-material/Save";
 import CloseIcon from "@mui/icons-material/Close";
+import UndoIcon from "@mui/icons-material/Undo";
+import RedoIcon from "@mui/icons-material/Redo";
 import { usePicking, type PickingTool } from "@/contexts/PickingContext";
 import { useUpdatePicks } from "@/api/hooks";
 import { rgbaToCss } from "@/utils/colorUtils";
 import { instanceColor } from "@/utils/instanceColors";
 
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform);
+const MOD = IS_MAC ? "⌘" : "Ctrl+";
+const DELETE_KEY = IS_MAC ? "⌫" : "Del";
+const DELETE_KEYS = IS_MAC ? "⌫" : "Delete or Backspace";
+
 export function PickingToolbar() {
+  const picking = usePicking();
   const {
     state,
     setTool,
     stopEditing,
     markSaved,
     deleteSelectedPoints,
+    clearSelection,
     setActiveInstanceId,
-  } = usePicking();
+  } = picking;
   const updatePicks = useUpdatePicks();
 
   const handleToolChange = (
@@ -44,6 +55,8 @@ export function PickingToolbar() {
 
   const handleSave = async () => {
     if (!state.editingPicks) return;
+    // Edits made while saving stay unsaved.
+    const saving = state.localPoints;
 
     await updatePicks.mutateAsync({
       runName: state.editingPicks.runName,
@@ -51,7 +64,7 @@ export function PickingToolbar() {
       userId: state.editingPicks.userId,
       sessionId: state.editingPicks.sessionId,
       // Locations and transformations go back unchanged, so orientations and shifts survive.
-      points: state.localPoints.map((p) => ({
+      points: saving.map((p) => ({
         x: p.x,
         y: p.y,
         z: p.z,
@@ -61,17 +74,11 @@ export function PickingToolbar() {
       })),
     });
 
-    markSaved();
+    markSaved(saving);
   };
 
   const handleCancel = () => {
     stopEditing();
-  };
-
-  const handleDeleteSelected = () => {
-    if (state.selectedPointIds.size > 0) {
-      deleteSelectedPoints();
-    }
   };
 
   if (!state.editingPicks) {
@@ -118,7 +125,7 @@ export function PickingToolbar() {
             <AddCircleOutlineIcon fontSize="small" />
           </ToggleButton>
         </Tooltip>
-        <Tooltip title="Select points">
+        <Tooltip title="Select points: click one, or drag a box (Shift adds to the selection, Alt-drag pans)">
           <ToggleButton value="select">
             <HighlightAltIcon fontSize="small" />
           </ToggleButton>
@@ -158,6 +165,45 @@ export function PickingToolbar() {
         </Tooltip>
       )}
 
+      <Box>
+        <Tooltip
+          title={
+            picking.undoLabel
+              ? `Undo ${picking.undoLabel.toLowerCase()} (${MOD}Z)`
+              : "Nothing to undo"
+          }
+        >
+          <span>
+            <IconButton
+              size="small"
+              aria-label="Undo"
+              onClick={picking.undo}
+              disabled={!picking.canUndo}
+            >
+              <UndoIcon fontSize="small" />
+            </IconButton>
+          </span>
+        </Tooltip>
+        <Tooltip
+          title={
+            picking.redoLabel
+              ? `Redo ${picking.redoLabel.toLowerCase()} (${MOD}⇧Z)`
+              : "Nothing to redo"
+          }
+        >
+          <span>
+            <IconButton
+              size="small"
+              aria-label="Redo"
+              onClick={picking.redo}
+              disabled={!picking.canRedo}
+            >
+              <RedoIcon fontSize="small" />
+            </IconButton>
+          </span>
+        </Tooltip>
+      </Box>
+
       {/* Point count */}
       <Chip
         label={`${state.localPoints.length} points`}
@@ -165,16 +211,30 @@ export function PickingToolbar() {
         variant="outlined"
       />
 
-      {/* Selection info and delete button */}
+      {/* Selection: clear it, or delete its points */}
       {state.selectedPointIds.size > 0 && (
         <>
+          {/* The chip's ✕ clears the selection (as Esc). */}
           <Chip
             label={`${state.selectedPointIds.size} selected`}
             size="small"
             color="primary"
-            onDelete={handleDeleteSelected}
-            deleteIcon={<DeleteIcon />}
+            onDelete={clearSelection}
           />
+          <Tooltip
+            describeChild
+            title={`Delete the selected points (${DELETE_KEYS}); undo brings them back`}
+          >
+            <Button
+              startIcon={<DeleteIcon />}
+              onClick={deleteSelectedPoints}
+              size="small"
+              color="error"
+              variant="outlined"
+            >
+              Delete selected ({DELETE_KEY})
+            </Button>
+          </Tooltip>
         </>
       )}
 
