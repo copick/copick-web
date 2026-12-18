@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.11](https://github.com/copick/copick-web/compare/server-v0.1.10...server-v0.1.11) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** consolidate Dependabot updates; vtk.js 38.2.20 ([#217](https://github.com/copick/copick-web/issues/217)) ([1b75e53](https://github.com/copick/copick-web/commit/1b75e534685dfee940593e7f46462129f4aab922))
+
 ## [0.1.10](https://github.com/copick/copick-web/compare/server-v0.1.9...server-v0.1.10) (2026-12-10)
 
 
