@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.12](https://github.com/copick/copick-web/compare/server-v0.1.11...server-v0.1.12) (2026-12-18)
+
+
+### Build System
+
+* use the README as the PyPI description ([#219](https://github.com/copick/copick-web/issues/219)) ([e9d30e1](https://github.com/copick/copick-web/commit/e9d30e14fa74f75024a0afeee22b9edb33f9de0b))
+
 ## [0.1.11](https://github.com/copick/copick-web/compare/server-v0.1.10...server-v0.1.11) (2026-12-18)
 
 
