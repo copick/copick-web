@@ -30,7 +30,7 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    exclude: ["@idetik/core"],
+    exclude: ["idetik"],
   },
   server: {
     port: 5173,

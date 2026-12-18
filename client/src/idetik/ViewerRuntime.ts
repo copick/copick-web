@@ -16,7 +16,7 @@ import {
   Viewport,
   type Layer,
   type Overlay,
-} from "@idetik/core";
+} from "idetik";
 import { vec3 } from "gl-matrix";
 import {
   PLANES,

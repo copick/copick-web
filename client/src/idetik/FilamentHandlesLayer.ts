@@ -5,7 +5,7 @@
  * overlays, the layer rebuilds only when its slice changes.
  */
 
-import type { SliceCoordinates } from "@idetik/core";
+import type { SliceCoordinates } from "idetik";
 import { vec3 } from "gl-matrix";
 import { AXES, planeAxes, type Plane, type XYZ } from "./coordinates";
 import { PointsLayer, type PointProps } from "./PointsLayer";

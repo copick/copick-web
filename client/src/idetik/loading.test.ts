@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import type { ViewportChunkStats } from "@idetik/core";
+import type { ViewportChunkStats } from "idetik";
 import { loadedViewports } from "./loading";
 
 function stats(
