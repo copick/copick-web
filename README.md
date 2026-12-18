@@ -355,7 +355,7 @@ The proxy reads the asynchronous Zarr 3 Store returned by copick 2.0. It
 supports full responses and one `bytes` range (`start-end`, `start-`, or
 `-suffix`) without downloading and slicing an entire shard in the web server.
 Both legacy OME-Zarr 0.4 / Zarr v2 and OME-Zarr 0.5 / Zarr v3 are supported.
-See [format and release compatibility](docs/zarr-v3-compatibility.md).
+For format and release compatibility, see `docs/zarr-v3-compatibility.md` in the repository.
 
 ## Architecture
 
