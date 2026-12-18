@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-alpha.10](https://github.com/copick/copick-web/compare/server-v1.0.0-alpha.9...server-v1.0.0-alpha.10) (2026-12-18)
+
+
+### Bug Fixes
+
+* show the README screenshot at the right proportions on PyPI ([#226](https://github.com/copick/copick-web/issues/226)) ([2086f51](https://github.com/copick/copick-web/commit/2086f514fd3402cbf39eb6122bc769bece62af6a))
+
 ## [1.0.0-alpha.9](https://github.com/copick/copick-web/compare/server-v1.0.0-alpha.8...server-v1.0.0-alpha.9) (2026-12-18)
 
 
