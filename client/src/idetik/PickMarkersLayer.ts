@@ -49,6 +49,28 @@ export interface MarkerPoint {
   selected?: boolean;
 }
 
+/** Distance over which dots shrink to half size, in Å. */
+export const FADE_RADIUS_ANGSTROM = 64;
+/** Dots this many times their size smaller (3 fade radii off the slice) are not drawn. */
+const MAX_DOT_SHRINK = 4;
+
+/**
+ * Whether a marker `distance` off a pane's slice is drawn on it: a shell where
+ * its sphere cuts the slice, a dot within 3 fade radii. Any one length unit
+ * (world units or Å) for all three lengths. Box selection uses it too, so a
+ * box covers what it shows.
+ */
+export function isDrawnOffSlice(
+  distance: number,
+  style: MarkerStyle,
+  radius: number | null,
+  fadeRadius: number,
+): boolean {
+  if (style === "shells" && radius && radius > 0)
+    return Math.abs(distance) <= radius;
+  return Math.abs(distance) / fadeRadius + 1 <= MAX_DOT_SHRINK;
+}
+
 export interface PickMarkersOptions {
   points: MarkerPoint[];
   view: ViewId;
@@ -189,6 +211,8 @@ export class PickMarkersLayer extends PointsLayer implements Raycastable {
       const onPlane = [...xyz] as XYZ;
       onPlane[w] = slice;
 
+      if (!isDrawnOffSlice(distance, style, radius, fadeRadius)) continue;
+
       if (style === "shells" && radius && radius > 0) {
         const r = sphereIntersection(radius, distance);
         if (r === null) continue;
@@ -204,10 +228,9 @@ export class PickMarkersLayer extends PointsLayer implements Raycastable {
         continue;
       }
 
+      // Beyond 3 fade radii (not drawn, above) a dot is a faint speck; dense sets (filament picks)
+      // would otherwise pile up into streaks.
       const zScale = Math.abs(distance) / fadeRadius + 1.0;
-      // Beyond 3 fade radii a dot is a faint speck; dense sets (filament picks) would otherwise
-      // pile up into streaks.
-      if (zScale > 4) continue;
       const size =
         (selected ? dot(pointSizePixels) * 1.35 : dot(pointSizePixels)) /
         zScale;
