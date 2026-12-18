@@ -6,6 +6,8 @@ build-backend = "hatchling.build"
 name = "copick-web"
 version = "1.0.0-alpha.8"
 description = "Web visualization for copick datasets"
+# The long description (the PyPI page) is the repository README; see hatch_build.py.
+dynamic = ["readme"]
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.109.0",
@@ -40,6 +42,13 @@ artifacts = ["src/copick_web/static"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/copick_web"]
+
+[tool.hatch.metadata.hooks.custom]
+# hatch_build.py
+
+[tool.hatch.build.targets.sdist.force-include]
+# Wheels are built from the sdist, which therefore carries the README itself.
+"../README.md" = "README.md"
 
 [tool.black]
 line-length = 120
