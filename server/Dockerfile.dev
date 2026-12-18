@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev &
 
 WORKDIR /app
 
-COPY pyproject.toml .
+COPY pyproject.toml hatch_build.py ./
 RUN mkdir -p src/copick_web && touch src/copick_web/__init__.py && \
     pip install --no-cache-dir -e ".[dev]"
 
