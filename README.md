@@ -2,7 +2,7 @@
 
 Web-based visualization tool for cryoET data using the copick data model.
 
-<img width="3008" height="1532" alt="image" src="https://github.com/user-attachments/assets/386284d5-7548-4a30-ace4-83d893a7add2" />
+![copick-web showing CZDP dataset 10521: membrane and instance segmentations of actin, microtubules and intermediate filaments over a tomogram slice, and as isosurfaces in 3D](https://raw.githubusercontent.com/copick/copick-web/main/docs/images/copick-web.jpg)
 
 ## Overview
 
