@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.11](https://github.com/copick/copick-web/compare/client-v0.1.10...client-v0.1.11) (2026-12-18)
+
+
+### Features
+
+* undo / redo and box selection for pick editing ([#212](https://github.com/copick/copick-web/issues/212)) ([bbe0976](https://github.com/copick/copick-web/commit/bbe09766afe2bece800f2edf07e5077a75008f9f))
+
+
+### Bug Fixes
+
+* **deps:** consolidate Dependabot updates; vtk.js 38.2.20 ([#217](https://github.com/copick/copick-web/issues/217)) ([1b75e53](https://github.com/copick/copick-web/commit/1b75e534685dfee940593e7f46462129f4aab922))
+* **deps:** upgrade idetik from 0.52 to 0.55 (renamed from @idetik/core) ([#211](https://github.com/copick/copick-web/issues/211)) ([0b45d08](https://github.com/copick/copick-web/commit/0b45d0824f81e19cb9ff84ea3fe52ffa5238217a))
+
 ## [0.1.10](https://github.com/copick/copick-web/compare/client-v0.1.9...client-v0.1.10) (2026-12-10)
 
 
