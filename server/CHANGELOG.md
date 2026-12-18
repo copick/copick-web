@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-alpha.8](https://github.com/copick/copick-web/compare/server-v1.0.0-alpha.7...server-v1.0.0-alpha.8) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** consolidate Dependabot updates; vtk.js 38.2.20 (Zarr v3) ([#218](https://github.com/copick/copick-web/issues/218)) ([e7b7dd8](https://github.com/copick/copick-web/commit/e7b7dd89ca4c8955303860456ab056d98378f3fd))
+
 ## [1.0.0-alpha.7](https://github.com/copick/copick-web/compare/server-v1.0.0-alpha.6...server-v1.0.0-alpha.7) (2026-12-10)
 
 
