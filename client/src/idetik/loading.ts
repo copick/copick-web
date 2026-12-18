@@ -1,4 +1,4 @@
-import type { ViewportChunkStats } from "@idetik/core";
+import type { ViewportChunkStats } from "idetik";
 
 /**
  * The viewports idetik reports as fully drawn: every chunk visible at their layers' current LOD is on the GPU.

@@ -19,7 +19,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Box, Chip } from "@mui/material";
-import { LabelLayer, OmeZarrImageSource } from "@idetik/core";
+import { LabelLayer, OmeZarrImageSource } from "idetik";
 import {
   useSegmentations,
   useObjects,

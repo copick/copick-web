@@ -7,7 +7,7 @@
  * geometry every step.
  */
 
-import { Layer, PointsRenderable, type PointProps } from "@idetik/core";
+import { Layer, PointsRenderable, type PointProps } from "idetik";
 
 export type { PointProps };
 

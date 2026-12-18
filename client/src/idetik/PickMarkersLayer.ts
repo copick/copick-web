@@ -14,7 +14,7 @@
  * on screen than their minimum pixel size, so they grow as the view zooms in.
  */
 
-import type { SliceCoordinates } from "@idetik/core";
+import type { SliceCoordinates } from "idetik";
 import { vec3 } from "gl-matrix";
 import {
   AXES,

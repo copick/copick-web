@@ -25,9 +25,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-@idetik/core is MIT licensed, Copyright 2026 Chan Zuckerberg Biohub, Inc.
+idetik is MIT licensed, Copyright 2026 Chan Zuckerberg Biohub, Inc.
 `ChannelViewSource.ts` relies on idetik internals (the chunk loader contract
-and LabelLayer's colour cycle); the dependency is pinned to an exact version (0.52.0).
+and LabelLayer's colour cycle); the dependency is pinned to an exact version (0.55.0).
 The isosurface reader (`../isosurface/readLabelVolume.ts`) uses the same chunk loader contract, and
 `MeshObjectsLayer.ts` builds `MeshRenderable`s from our own arrays in the layout idetik's GLB loader
 produces (its `Geometry` class is not exported); recheck both on every upgrade.

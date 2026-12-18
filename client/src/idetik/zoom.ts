@@ -4,7 +4,7 @@
  * (world units) once that is larger on screen than its minimum pixel size.
  */
 
-import type { Viewport } from "@idetik/core";
+import type { Viewport } from "idetik";
 import type { XYZ } from "./coordinates";
 
 export type { Viewport };

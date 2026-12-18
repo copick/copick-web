@@ -4,14 +4,14 @@
  * the volume rendering is switched on. Switching it off removes the layer,
  * which stops its chunk requests. Defaults to the coarsest level.
  *
- * The layer is recreated when the level changes: idetik's VolumeLayer (0.35, still in 0.52) caches its drawn
+ * The layer is recreated when the level changes: idetik's VolumeLayer (0.35, still in 0.55) caches its drawn
  * chunks by chunk index without the level, and sets a chunk's size and position only when it first draws it, so
  * after switching levels it kept drawing the new level's chunks at the old level's extent (the volume was shifted
  * and scaled).
  */
 
 import { useEffect, useRef, type MutableRefObject } from "react";
-import { VolumeLayer } from "@idetik/core";
+import { VolumeLayer } from "idetik";
 import { sourcePolicy } from "@/idetik/policy";
 import type { LoadingStage, Scene } from "@/contexts/SceneContext";
 

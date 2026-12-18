@@ -1,4 +1,4 @@
-import { createImageSourcePolicy } from "@idetik/core";
+import { createImageSourcePolicy } from "idetik";
 
 type ImageSourcePolicy = ReturnType<typeof createImageSourcePolicy>;
 
