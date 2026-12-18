@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { OmeZarrImageSource } from "@idetik/core";
+import { OmeZarrImageSource } from "idetik";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ChannelViewSource } from "../src/idetik/ChannelViewSource";

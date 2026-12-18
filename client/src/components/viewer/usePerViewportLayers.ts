@@ -12,7 +12,7 @@ import {
   type DependencyList,
   type MutableRefObject,
 } from "react";
-import type { Layer } from "@idetik/core";
+import type { Layer } from "idetik";
 import { VIEW_IDS, type ViewId } from "@/idetik/coordinates";
 import { useScene } from "@/contexts/SceneContext";
 

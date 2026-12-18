@@ -6,11 +6,7 @@
  */
 
 import { createContext, useContext } from "react";
-import type {
-  ImageLayer,
-  OmeZarrImageSource,
-  SliceCoordinates,
-} from "@idetik/core";
+import type { ImageLayer, OmeZarrImageSource, SliceCoordinates } from "idetik";
 import type { ViewerRuntime } from "@/idetik/ViewerRuntime";
 import type { VolumeGeometry, XYZ } from "@/idetik/coordinates";
 

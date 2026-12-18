@@ -4,7 +4,7 @@
  * volume's extent.
  */
 
-import { ImageLayer } from "@idetik/core";
+import { ImageLayer } from "idetik";
 import {
   AXES,
   planeAxes,

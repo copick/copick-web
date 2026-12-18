@@ -24,7 +24,7 @@ import {
   OmeZarrImageSource,
   type VolumeLayer,
   type SliceCoordinates,
-} from "@idetik/core";
+} from "idetik";
 import { ViewerRuntime } from "@/idetik/ViewerRuntime";
 import { loadedViewports } from "@/idetik/loading";
 import { nextStage } from "@/idetik/stages";

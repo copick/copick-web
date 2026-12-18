@@ -8,8 +8,7 @@
  * that depth-test are hidden behind it. Meshes are opaque (idetik's mesh shader ignores alpha).
  */
 
-import { Color, Layer, MeshRenderable } from "@idetik/core";
-import { bakeLighting } from "@/utils/lighting";
+import { Color, Layer, MeshRenderable } from "idetik";
 import type { XYZ } from "./coordinates";
 import {
   rayHitsBox,
@@ -22,6 +21,14 @@ import {
 
 /** Floats per vertex: position, normal. */
 const STRIDE = 6;
+
+/**
+ * Lighting, for idetik's mesh shader (0.55): a headlight over the viewer's right shoulder, 55° off the view
+ * axis, lights both sides of a surface, in linear light. With ambient 0.3 a surface shows at 58% of its colour
+ * at least, and one facing the viewer at 86% (as bright as with the lighting before 0.55).
+ */
+const AMBIENT = 0.3;
+const DIFFUSE = 1 - AMBIENT;
 
 /** idetik's runtime context (not exported by the package). */
 type Context = Parameters<Layer["onAttached"]>[0];
@@ -74,16 +81,12 @@ export class MeshObjectsLayer extends Layer implements Raycastable {
     this.parts_ = parts;
     this.scale_ = scale;
     for (const { geometry, color } of parts) {
-      // Lit by `lighting.ts` (a key and a fill light), folded into the normals: idetik's one light leaves the far
-      // side of a surface dark.
       const object = new MeshRenderable({
-        geometry: meshGeometry(
-          bakeLighting(geometry.vertexData),
-          geometry.indexData,
-        ),
+        // A geometry of its own (sharing the arrays): the renderable keeps its GPU buffers on it.
+        geometry: meshGeometry(geometry.vertexData, geometry.indexData),
         color: new Color(color[0], color[1], color[2]),
-        ambientStrength: 0,
-        diffuseStrength: 1,
+        ambientStrength: AMBIENT,
+        diffuseStrength: DIFFUSE,
       });
       if (scale !== 1) object.transform.setScale([scale, scale, scale]);
       this.addObject(object);
