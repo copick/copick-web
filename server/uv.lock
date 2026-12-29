@@ -691,7 +691,7 @@ wheels = [
 
 [[package]]
 name = "copick-web"
-version = "1.0.0-alpha.10"
+version = "1.0.0a10"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
@@ -3373,15 +3373,15 @@ wheels = [
 
 [[package]]
 name = "sshfs"
-version = "2026.11.1"
+version = "2026.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "asyncssh" },
     { name = "fsspec" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/61/3a/6a41bc6a2a1bc49bf191a77e251db442b5204064bb79f869b25527f0d8f4/sshfs-2026.11.1.tar.gz", hash = "sha256:7f10dc95d5cd21e37a954152f81e251370610983ffb99cef580323c9e7834e34", size = 34765, upload-time = "2026-11-30T00:34:35.824Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/10/cc/5ab3417ea8383ef565cea00737dc1a7968ba10b1513564c730285970b45b/sshfs-2026.12.0.tar.gz", hash = "sha256:06f4961336236a456e9c5df2e94c486d2d722fba32e3af5be88fb2f2cc42ce73", size = 34858, upload-time = "2026-12-24T03:48:16.718Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/18/516a5dd9e36561842c713e3e8ee2133ef864877feecdebff1dfd990ed34a/sshfs-2026.11.1-py3-none-any.whl", hash = "sha256:eefaeebaea0168500ac8df6142270ca7e1d3eb9ccff3f22394b709311135eba7", size = 19679, upload-time = "2026-11-30T00:34:34.696Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/27/ae88598a99c30682a336d4e1e4f98c276e8898b202b30fd15c1237cf06a9/sshfs-2026.12.0-py3-none-any.whl", hash = "sha256:1b1ee33c8ba76670a45370eb9a04a194a15db81b1f77323964453f61ab8133ad", size = 19686, upload-time = "2026-12-24T03:48:15.576Z" },
 ]
 
 [[package]]
